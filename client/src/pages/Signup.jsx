@@ -7,6 +7,7 @@ import '../styles/auth.css'
 function Signup() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [name, setName] = useState('')
   const navigate = useNavigate()
 
@@ -17,7 +18,13 @@ function Signup() {
       toast.error('Please fill in all fields');
       return;
     }
+    
 
+    if (password !== confirmPassword) {
+      toast.error('Passwords do not match');
+      return;
+    }
+    
     else {
       toast.success('Account created successfully');
       console.log({
@@ -51,11 +58,32 @@ function Signup() {
       />
       
       <input
-      type="password"
+      type={showPassword ? "text" : "password"}
       placeholder="Password"
       value={password}
       onChange={(e) => setPassword(e.target.value)}
       />
+      
+      <button
+      type="button"
+      onClick={() => setShowPassword(!showPassword)}
+      >
+      {showPassword ? "Hide" : "Show"}
+      </button>
+      
+      <input
+      type={showConfirmPassword ? "text" : "password"}
+      placeholder="Confirm Password"
+      value={confirmPassword}
+      onChange={(e) => setConfirmPassword(e.target.value)}
+      />
+
+      <button
+      type="button"
+      onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+      >
+      {showConfirmPassword ? "Hide" : "Show"}
+      </button>
 
       <button type="submit">Sign Up</button>
     </form>

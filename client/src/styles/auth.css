@@ -87,3 +87,137 @@ body {
 .signup-card span:hover{
   text-decoration:underline;
 }
+
+
+/* ---------------- LOGIN ---------------- */
+
+.login-container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-card {
+  width: 400px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 18px;
+  padding: 40px;
+  color: white;
+  box-shadow: 0 10px 40px rgba(0,0,0,.3);
+}
+
+.login-card h1{
+  text-align:center;
+  margin-bottom:10px;
+}
+
+.login-card p{
+  text-align:center;
+  color:#cbd5e1;
+  margin-bottom:25px;
+}
+
+.login-card form{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.login-card input{
+  padding:14px;
+  border:none;
+  outline:none;
+  border-radius:10px;
+  background:#1e293b;
+  color:white;
+  font-size:15px;
+}
+
+.login-card input:focus{
+  border:1px solid #38bdf8;
+  box-shadow:0 0 8px rgba(56,189,248,.4);
+}
+
+.login-card button{
+  margin-top:8px;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background:#2563eb;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.login-card button:hover{
+  background:#1d4ed8;
+  transform:translateY(-2px);
+}
+
+.login-card span{
+  color:#38bdf8;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.login-card span:hover{
+  text-decoration:underline;
+}
+
+/* ---------------- DASHBOARD ---------------- */
+
+.dashboard-container{
+  width:100%;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+
+.dashboard-card{
+  width:500px;
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;
+  padding:40px;
+  text-align:center;
+  color:white;
+  box-shadow:0 10px 40px rgba(0,0,0,.3);
+}
+
+.dashboard-card h1{
+  margin-bottom:15px;
+}
+
+.dashboard-card h2{
+  color:#38bdf8;
+  margin-bottom:15px;
+}
+
+.dashboard-card p{
+  color:#cbd5e1;
+  margin-bottom:30px;
+}
+
+.dashboard-card button{
+  background:#dc2626;
+  color:white;
+  border:none;
+  padding:12px 24px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:15px;
+  transition:.25s;
+}
+
+.dashboard-card button:hover{
+  background:#b91c1c;
+  transform:translateY(-2px);
+}

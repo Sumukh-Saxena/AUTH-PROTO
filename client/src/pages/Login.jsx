@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
-import '../styles/login.css'
+import '../styles/auth.css'
 
 function Login() {
     const [email, setEmail] = useState('')
@@ -34,13 +34,23 @@ function Login() {
                         onChange={(e) => setEmail(e.target.value)}
                     />
                     <input
-                        type="password"
+                        type={showPassword ? "text" : "password"}
                         placeholder="Password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                     />
+
+                    <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                    >
+                    {showPassword ? "Hide" : "Show"}
+                    </button>
+
                     <button type="submit">Login</button>
                 </form>
+
+                <p>Don't have an account? <span onClick={() => navigate('/signup')}>Sign Up</span></p>
             </div>
         </div>
     );
