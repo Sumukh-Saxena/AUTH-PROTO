@@ -18,7 +18,10 @@ function Login() {
             return;
         }
 
-        else toast.success('Login successful');
+        else {
+            toast.success('Login successful!');
+            navigate('/dashboard');
+        }
     }
 
     return (

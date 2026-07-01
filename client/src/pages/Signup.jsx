@@ -28,12 +28,8 @@ function Signup() {
     }
     
     else {
-      toast.success('Account created successfully');
-      console.log({
-        name,
-        email,
-        password
-    });
+      toast.success('Account created successfully!');
+      navigate('/login');
     }
 
   }
