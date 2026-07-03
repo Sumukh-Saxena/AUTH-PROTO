@@ -18,11 +18,27 @@ function Login() {
             return;
         }
 
-        else {
-            toast.success('Login successful!');
-            navigate('/dashboard');
-        }
-    }
+        
+        fetch('http://localhost:5000/auth/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ email, password }),
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.token) {
+                localStorage.setItem('token', data.token);
+                toast.success('Login successful');
+                navigate('/dashboard');
+            } else {
+                toast.error('Login failed' || data.message);
+            }
+        })
+        .catch(error => {
+            toast.error('An error occurred during login');
+        });
 
     return (
         <div className="login-container">
@@ -59,8 +75,6 @@ function Login() {
         </div>
     );
 
-}
+}}
 
 export default Login
-
-

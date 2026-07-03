@@ -1,9 +1,17 @@
-const express = require('express');
+import express from 'express';
+import registerUser from '../controllers/authControllers.js';
+import loginUser from '../controllers/loginControllers.js';
 const authRouter = express.Router();
 
 
-const { register } = require('../controllers/authControllers');
+authRouter.post('/register', (req, res, next) => {
+  console.log("Reached register user");
+  next();
+}, registerUser);
 
-authRouter.post('/register', register);
+authRouter.post('/login', (req, res) => {
+  // Handle login logic here
+  res.send('Login route');
+});
 
-module.exports = authRouter;
+export default authRouter;

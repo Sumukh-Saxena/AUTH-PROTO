@@ -10,13 +10,15 @@ function Signup() {
   const [confirmPassword, setConfirmPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [name, setName] = useState('')
+  const [username, setUsername] = useState('')
   const navigate = useNavigate()
 
   const handleSubmit = (e) => {
+    console.log('Button clicked');
+
     e.preventDefault();
 
-    if (!name || !email || !password) {
+    if (!username || !email || !password) {
       toast.error('Please fill in all fields');
       return;
     }
@@ -27,10 +29,29 @@ function Signup() {
       return;
     }
     
-    else {
-      toast.success('Account created successfully!');
+    fetch('http://localhost:5000/auth/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ username, email, password }),
+    })
+    .then(response => {
+        return response.json().then(data => {
+            if (!response.ok) {
+              throw new Error(data.message || 'Registration failed');
+            }
+            return data;
+      });
+    })
+    .then(data => {
+      toast.success(data.message);
       navigate('/login');
-    }
+    })
+    .catch(error => {
+      console.log(error);
+      toast.error(error.message);
+    });
 
   }
 
@@ -43,9 +64,9 @@ function Signup() {
     <form onSubmit={handleSubmit}>
       <input
       type="text"
-      placeholder="Name"
-      value={name}
-      onChange={(e) => setName(e.target.value)}
+      placeholder="Username"
+      value={username}
+      onChange={(e) => setUsername(e.target.value)}
       />
       
       <input

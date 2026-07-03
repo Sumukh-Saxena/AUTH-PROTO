@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 
 async function registerUser(req, res) {
 
-    const { name, email, password } = req.body;
+    const { username, email, password } = req.body;
 
     // Check if the user already exists
     const existingUser = await User.findOne({ email });
@@ -13,7 +13,7 @@ async function registerUser(req, res) {
     
     //Create a new user
     const newUser = new User({
-        name,
+        username,
         email,
         password
     });
@@ -23,16 +23,14 @@ async function registerUser(req, res) {
     newUser.password = await bcrypt.hash(password, salt);
 
     try{
-
+        await newUser.save();
+        res.status(201).json({ message: 'User registered successfully' });
     }
     catch (error) {
         console.error(error);
         res.status(500).json({ message: 'Server error' });
     }
 
-    await newUser.save();
-    res.status(201).json({ message: 'User registered successfully' });
-
 }
 
-export { registerUser };
+export default registerUser;
