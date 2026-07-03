@@ -1,6 +1,7 @@
 import express from 'express';
 import registerUser from '../controllers/authControllers.js';
 import loginUser from '../controllers/loginControllers.js';
+import authMiddleware from '../middleware/authMiddleware.js';
 const authRouter = express.Router();
 
 
@@ -9,9 +10,13 @@ authRouter.post('/register', (req, res, next) => {
   next();
 }, registerUser);
 
-authRouter.post('/login', (req, res) => {
-  // Handle login logic here
-  res.send('Login route');
+authRouter.post('/login', loginUser);
+
+authRouter.get('/profile', authMiddleware, (req, res) => {
+    res.json({
+        message: 'Protected route',
+        user: req.user
+    });
 });
 
 export default authRouter;

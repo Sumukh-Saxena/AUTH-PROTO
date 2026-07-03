@@ -1,6 +1,8 @@
-import React, { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { toast } from 'react-toastify'
+import React from 'react'
+import {useState} from 'react'
+import  {useNavigate} from 'react-router-dom'
+import { useEffect } from 'react'
+import  {toast}  from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 import '../styles/auth.css'
 
@@ -9,6 +11,11 @@ function Login() {
     const [password, setPassword] = useState('')
     const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate()
+
+    useEffect(() => {
+    if (localStorage.getItem("token")) {
+        navigate("/dashboard");
+    }}, []);
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -33,12 +40,13 @@ function Login() {
                 toast.success('Login successful');
                 navigate('/dashboard');
             } else {
-                toast.error('Login failed' || data.message);
+                toast.error(data.message || 'Login failed');
             }
         })
         .catch(error => {
             toast.error('An error occurred during login');
         });
+    }
 
     return (
         <div className="login-container">
@@ -75,6 +83,6 @@ function Login() {
         </div>
     );
 
-}}
+}
 
 export default Login

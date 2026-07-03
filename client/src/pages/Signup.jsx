@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
@@ -12,6 +13,10 @@ function Signup() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [username, setUsername] = useState('')
   const navigate = useNavigate()
+  useEffect(() => {
+    if (localStorage.getItem("token")) {
+        navigate("/dashboard");
+    }}, []);
 
   const handleSubmit = (e) => {
     console.log('Button clicked');

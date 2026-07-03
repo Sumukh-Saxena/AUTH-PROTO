@@ -1,4 +1,5 @@
 import React from 'react';
+import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/auth.css';
 
@@ -6,7 +7,32 @@ function Dashboard() {
 
     const navigate = useNavigate();
 
+    useEffect(() => {
+    const token = localStorage.getItem("token");
+
+        if (!token) {
+            navigate("/login");
+        }
+    }, []);
+
+    useEffect(() => {
+
+    const token = localStorage.getItem("token");
+
+    fetch("http://localhost:5000/auth/profile", {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        console.log(data);
+    });
+
+}, []);
+
     const handleLogout = () => {
+        localStorage.removeItem("token");
         navigate('/login');
     };
 

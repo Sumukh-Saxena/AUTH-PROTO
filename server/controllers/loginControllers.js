@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
 async function loginUser(req, res) {
+    console.log(req.body); // Log the request body for debugging
     const { email, password } = req.body;
 
     try {
@@ -11,11 +12,13 @@ async function loginUser(req, res) {
         if (!userfindmail) {
             return res.status(400).json({ message: 'Invalid email or password' });
         }
+        console.log('User found:', userfindmail); // Log the found user for debugging
 
         const comparePassword = await bcrypt.compare(password, userfindmail.password);
         if (!comparePassword) {
             return res.status(400).json({ message: 'Invalid email or password' });
         }
+        console.log('Password match:', comparePassword); // Log the password comparison result for debugging
 
         // Generate a JWT token
         const token = jwt.sign(
@@ -23,6 +26,9 @@ async function loginUser(req, res) {
             process.env.JWT_SECRET,
             { expiresIn: '1h' }
         );
+
+        console.log("LOGIN SUCCESS");
+        console.log(token);
 
         res.status(200).json({ 
             message: 'Login successful',
